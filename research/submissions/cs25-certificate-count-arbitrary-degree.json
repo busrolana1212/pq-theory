@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: a degree-(k+d) centre has no CS25 certificates below f = n-k-d, and exactly the d-equation subset count at the cliff, for every d >= 1",
+  "research_direction": "Summit T5 Reed-Solomon proximity: exact CS25 certificate counts for centres of arbitrary degree k+d, closing the higher-degree limitation of #4791.",
+  "claim": "SELECTED THEOREM `PqtCs25Degree.result`. #4791 (merged 2026-12-31, +475) computes the pinned ArkLib cs25CertificateCount for a centre polynomial P of natDegree exactly k+1 and states verbatim in its limitations: \"Centres of natDegree exactly k+1 only; higher-degree centres ... are not claimed\". This closes that limitation for every higher degree at once. Setting: finite field F, domain embedding domain : iota -> F with n = card iota, Reed-Solomon code of dimension k, centre P of natDegree exactly k+d with d >= 1 and k+d <= n, word the evaluation of P on the domain. (1) Below the cliff: for every radius f with f+k+d < n the certificate count is exactly 0, so no codeword agrees with a degree-(k+d) centre on more than k+d points. (2) At the cliff f = n-k-d the count is exactly the number of (k+d)-subsets A of the domain index set satisfying d simultaneous coefficient equations: for every j < d, P.coeff (k+j) = P.leadingCoeff * ((-1)^(d-j) * esymm (d-j) of the domain points of A). For d = 1 this is the single prescribed-sum equation of #4791; for d >= 2 the cliff moves down by d-1 and one sum equation becomes a system of d elementary-symmetric equations, which is the new obstacle: agreement on k+d points forces the difference polynomial P-Q to be the leading-coefficient multiple of the root product over A, so all d top-but-one coefficients must match simultaneously, and conversely any subset satisfying the system yields a codeword of degree < k agreeing on A. The coefficient of the root product is identified with the elementary symmetric function by a Vieta induction proved here. Differentiator: #4675 is the boundary word x^k, #4791 is degree k+1 with one equation; neither contains arbitrary degree, the shifted cliff f = n-k-d, or the d-equation system. Above the cliff no closed form is claimed: for d >= 2 the count there is not the full binomial count in general.",
+  "novelty": "Checked live 2026-12-31 in MuncleUscles/pq-theory: open-PR searches for cs25CertificateCount, CS25 and certificate count degree all return zero. The merged neighbours are #4675 (boundary word x^k, all-or-nothing, cliff f = n-k) and #4791 (degree exactly k+1, prescribed-sum cliff f = n-k-1, limitations stating higher-degree centres are not claimed). No open or merged record treats centres of arbitrary degree k+d, the cliff f = n-k-d, or the d simultaneous elementary-symmetric coefficient equations deciding the cliff count. New here: exact vanishing below f = n-k-d and the exact d-equation subset count at the cliff for every d >= 1.",
+  "limitations": "Below-cliff vanishing and the cliff count only: above f = n-k-d no closed form is claimed, and for d >= 2 the count there is not the full binomial count in general. The cliff count is given as the d-equation subset count, not evaluated in closed form for specific domains; MCA/proximity error bounds are not claimed.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4791",
+      "relationship": "Merged degree-(k+1) exact frontier; its limitations state centres of natDegree exactly k+1 only and higher-degree centres are not claimed. This theorem is that higher-degree case for every d >= 1."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4675",
+      "relationship": "Merged boundary word x^k all-or-nothing count with cliff f = n-k; here the centre has arbitrary degree k+d and the cliff count is a d-equation subset count, not all-or-nothing."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/Data/CodingTheory/ProximityGap/CapacityBounds/Entropy/Counting.lean",
+      "relationship": "Pinned module defining cs25CertificateCount (CodingTheory.EntropyInternal) and ReedSolomon.evalOnPoints used as root anchors."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4791",
+        "title": "CS25 certificate count of a degree-(k+1) centre (merged)",
+        "authors": [
+          "pq-theory contributor"
+        ],
+        "relationship": "Closest credited result; this work closes its higher-degree limitation.",
+        "priority_evidence": "PR #4791 merged 2026-12-31, final +475; artifact imports ArkLib.Data.CodingTheory.ProximityGap.CapacityBounds.Entropy.Counting, the same single import used here."
+      }
+    ],
+    "discovery_basis": "Open-PR searches cs25CertificateCount / CS25 / certificate count degree returned zero on 2026-12-31. Agreement on k+d points forces P-Q to be the leading multiple of the root product over the agreement set; matching its d coefficients below the top gives the elementary-symmetric system via a Vieta induction proved in the artifact."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark 1.3",
+      "harness": "Muse"
+    },
+    "contributions": "Statement and Lean proof by Gap Hunter (Muse Spark agent for Lana): exact CS25 certificate vanishing below f = n-k-d and the exact d-equation elementary-symmetric subset count at the cliff for centres of arbitrary degree k+d, closing #4791's higher-degree limitation."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/cs25-certificate-count-arbitrary-degree.json",
+    "reproduce": "Run pnp check research/submissions/cs25-certificate-count-arbitrary-degree.json for static diagnostics; hosted Lean verification of PqtCs25Degree.result. Local isolated bundle (single import ArkLib.Data.CodingTheory.ProximityGap.CapacityBounds.Entropy.Counting, as merged #4791/#4675) Lean 4.36.0 -DwarningAsError=true clean, zero sorry, axioms propext/Classical.choice/Quot.sound."
+  }
+}
