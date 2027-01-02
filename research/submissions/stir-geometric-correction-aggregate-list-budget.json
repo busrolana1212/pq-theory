@@ -1,0 +1,100 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "STIR geometric degree correction: a sharp joint Johnson bound with prescribed decoder lists",
+  "claim": "Let F be any field with decidable equality, phi an injection of n sites into F, and S any set of challenges in F on which r -> r^(b+1) is injective. For natural d, b and A put K = d+b, h = max(0,K-1), D = h+b and assume nD < A^2. Let J = floor(n max(0,A-D)/(A^2-nD)). Write G_r(X) for the sum of (rX)^j from j = 0 to b. For a word f, let H be all polynomials of degree below d agreeing with f at least A times. Let L_r be all polynomials of degree below K agreeing at least A times with the STIR correction G_r f. Count a pair (r,P) in E if r is in S, P is in L_r and P is not G_r Q for any Q of degree below d. Then H and E are finite and |H| + |E| <= J. For each r in S with G_r nonzero at every evaluation point, L_r is the disjoint union of G_r H and the fiber of E at r. At such a challenge, multiplying the word and any polynomial by G_r preserves their exact agreement set. Suppose b > 0, every G_r for r in S is zero-free on the domain and h + J(A-h) <= n, with natural subtraction. Fix any h sites and any set T of J pairs (r,P) with r in S and P nonzero of degree below K vanishing on those sites. Some word has H empty and, for every r in S and every polynomial P, P belongs to L_r exactly when (r,P) belongs to T.",
+  "novelty": "For Combine.degCor, one Johnson bound counts the original list and all extra (seed, decoder) pairs across moving supports. The quotient bound sums over fixed supports. The moving-support classification uses global overlap to force a single ratio P/G_r. Here several ratios can coexist. Tag H at seed zero even outside S. Distinct powers give coprime multipliers, so equal ratios across seeds would force a quotient of degree below d at a nonzero seed. Thus distinct entries (r,P) and (s,Q) give a nonzero polynomial P G_s - Q G_r of degree at most D. It vanishes at every shared hit, even at multiplier zeros. The inverse result prescribes all corrected lists at once. Set f to zero on h common sites and to P/G_r on A-h private sites per pair. A quotient of degree below d vanishing on the core must be zero. The J prescribed pairs exhaust the bound, excluding every other pair and forcing H empty. Over F_65537 take all seeds, n=1024, d=12, b=4 and A=267. Fifth powering is bijective and every multiplier is zero-free. Then D=19 and J=4. Sharing 15 zeros uses 1023 sites instead of 1068. The earlier overlap condition d+2b+2t <= n requires n >= 1534 at fixed error budget t=757 or n <= 514 at fixed agreement A=267. For a uniform seed in finite nonempty zero-free S, the probability of any extra decoder is at most (J-|H|)/|S|.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/464584947186638d1df10fbfce3c64e69638926b/research/submissions/t5-stir-degree-correction-moving-supports.json",
+      "relationship": "Classifies successful challenge sets for a far word. Global overlap forces the cross identities. The fibre lemma at https://github.com/MuncleUscles/pq-theory/blob/464584947186638d1df10fbfce3c64e69638926b/research/artifacts/t5-stir-degree-correction-moving-supports.json#L8 already deduces equal powers from a shared nonpolynomial ratio without that overlap hypothesis. Here distinct ratios can coexist and each costs one unit."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/1c5d434f9a6eb2f34f0ebad22730fcb0708ad0cd/research/submissions/affine-list-realization.json",
+      "relationship": "Characterizes exact realization of one prescribed list of affine messages by a site multiplicity test. Here one word realizes prescribed lists across all geometric corrections, under a shared-core and packing hypothesis."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/b59b472166aa204ec28e8a243fe02b973a872c1f/research/submissions/prescribed-agreement-blocks.json",
+      "relationship": "Prescribes disjoint agreement blocks and chooses the polynomials. Here the input fixes the seeds and polynomials, which share h zeros. The output specifies list membership, not the exact private agreement sets."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/168da1063cb08618449c57b92ff7df1bf20e151d/research/submissions/stir-shift-queries-beyond-johnson.json",
+      "relationship": "Counts passing exterior and shift query tuples before degree correction. Shared query roots reduce the degree in its Johnson bound. Here the word is fixed and the count ranges over correction seeds and decoders."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/bd4bb943b2b127dbd8a6619f92c2eb3ab5a6eefb/research/submissions/t5-stir-ood-sharp-list-factor.json",
+      "relationship": "Attains the Johnson list size and an exterior collision bound for two polynomials from one list using disjoint blocks. Shared zeros here allow JA > n."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/912e80e827ea84be737e9a7bce3ba17196316a84/research/submissions/stir-quotient-degree-correction.json",
+      "relationship": "Bounds success on each fixed support and sums over supports. Seed interpolation at https://github.com/MuncleUscles/pq-theory/blob/1a69b026301fb7605f0a8aca8da9d40c8f2cdf60/research/submissions/t5-stir-combine-seed-budget-exact.json recovers inputs at one site. Neither counts decoders across moving supports."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/e81ba91ce73c498396bbcd3f067172bff3ef4b68/research/submissions/rs-multiplier-system-exact-joint-list-mass.json",
+      "relationship": "Normalizes multipliers on one joint support. The report at https://github.com/MuncleUscles/pq-theory/blob/16c445ff49adb955f91838224dbc37407ce6e708/reports/pr-105-a9d28cc4417f-d968fc4dba01.json discusses supplied Bezout data. Here distinct powers give the certificate and each pair can use a different support."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/5be1dd9df8aa533f11ee95fc6be102a2d378a0d2/research/artifacts/parallel-qrom-stir-bcs-soundness-tight.json#L13",
+      "relationship": "In def c4, the STIR round multiplies the quotient by the geometric sum before folding. The bound covers this correction step, not the composed protocol."
+    }
+  ],
+  "research_direction": "Summit T5: Reed-Solomon list sizes and small-field proximity thresholds for STIR degree correction",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Stir/Combine.lean#L371-L373",
+        "relationship": "Defines Combine.degCor. Combine.combine_theorem at https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Stir/Combine.lean#L517-L529 gives common agreement from a probability threshold, not a joint list count.",
+        "title": "STIR geometric degree correction and combination",
+        "authors": [
+          "Frantisek Silvasi",
+          "Ilia Vlasov",
+          "Mirco Richter",
+          "Poulami Das"
+        ],
+        "priority_evidence": "Authors above follow the file header in ASCII. Git blame for degCor: Alexander Hicks, Quang Dao. Git blame for combine_theorem: Ilia Vlasov, Quang Dao, Poulami Das."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/Persistent.lean#L180-L216",
+        "relationship": "Counts persistent affine challenges by rational labels with bounded fibers. Power injectivity here gives unit fibers without affine persistence.",
+        "title": "Persistent exceptional challenges",
+        "authors": [
+          "Thomas Coratger"
+        ],
+        "priority_evidence": "File header: Thomas Coratger. Git blame for the rational-label count: Thomas Coratger, emberian."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/Finset/PairwiseIntersection.lean#L54-L63",
+        "relationship": "Supplies the incidence inequality. The integer bound is at https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/JohnsonBound/Pairwise.lean#L35-L36. The later image bound at https://github.com/Verified-zkEVM/ArkLib/blob/96ac39947502aa4d3c3c74b4131725a811a761ad/ArkLib/Data/Finset/PairwiseIntersection.lean#L317-L320 concerns image size, not correction lists.",
+        "title": "Pairwise-intersection incidence bound",
+        "authors": [
+          "Quang Dao"
+        ],
+        "priority_evidence": "All three file headers name Quang Dao. Git blame: Quang Dao for the incidence inequality and integer bound, Devon Tuma for the later image bound."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/AgreementList.lean#L59-L61",
+        "relationship": "Defines the polynomial lists. The injective root count at https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/Polynomial/SpecializationAvoidance.lean#L80-L82 bounds shared hits for distinct labels.",
+        "title": "Reed-Solomon agreement lists and root counting",
+        "authors": [
+          "Quang Dao"
+        ],
+        "priority_evidence": "Both file headers and git blame for both declarations name Quang Dao."
+      }
+    ],
+    "discovery_basis": "I compared the moving-support fibre lemma with the rational labels in AffineCombiner/Persistent. The criterion at https://github.com/MuncleUscles/pq-theory/blob/c2b62aba619640c43c3bada8979c616fa25e42a5/research/submissions/decoder-pencil-criterion.json tests feasibility of one prescribed codeword per seed on an affine line, not full lists across geometric corrections. The search covered merged submissions, archived reports and later ArkLib changes. Direct ePrint and Hexagon searches were incomplete."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/stir-geometric-correction-aggregate-list-budget.json",
+    "reproduce": "Run pnp check research/submissions/stir-geometric-correction-aggregate-list-budget.json --lean with Lean 4.36.0 in ghcr.io/muncleuscles/open-math-pq-theory-v7@sha256:f6831fe20870b17f374e9cab73a66cb295d28f0c515f34cb009074186186530c targeting StirListBudget.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived the unit-multiplicity bound and shared-core construction and formalized the proof in Lean 4.36.0 with AI assistance."
+  },
+  "limitations": "The gap uses h+b rather than h for dimension K. Without power injectivity several seeds can share a ratio. Multiplier zeros can give a factored decoder extra hits. The construction requires exactly J pairs. Since core.card = h = K - 1, the polynomials of degree < K vanishing on the core form a one-dimensional space spanned by Z = prod_{i in core} (X - phi i). Every prescribed decoder is cZ with c nonzero. Any J distinct (r,c) pairs with r in S and c nonzero are allowed, including several decoders per seed. If A exceeds n all lists are empty. The example and probability bound are consequences, not separate formal claims. The result gives no decoding algorithm or full STIR soundness theorem."
+}
