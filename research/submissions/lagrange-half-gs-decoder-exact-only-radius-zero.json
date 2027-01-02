@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "The Lagrange half of ArkLib's GS decoder is exact only at radius zero: nonempty for every word iff n ≤ k+e, a spike empties it past that",
+  "claim": "Merged #4883 proves completeness of ArkLib's constructive Guruswami-Sudan decoder decoderCandidateSpec, the union of a witness-search candidate set with the Lagrange candidate compPolyCandidateSet, and states in its limitations that the Lagrange part compPolyCandidateSet is only shown to lie inside the close list. This record determines the Lagrange half exactly. Fix a finite field F, 1 <= k <= n, distinct evaluation points omega on Fin n, a received word f and a radius e; the close list is the filter of polynomialsDegreeLt F k by hammingDist f (P.eval o omega) <= e. (1) compPolyCandidate k omega f is always some P, and P is the unique polynomial of degree < k interpolating f at the first k points: every degree < k polynomial agreeing with f there equals P. (2) Hence compPolyCandidateSet k e omega f has card at most 1: it is {P} if and only if hammingDist f (P.eval o omega) <= e, and empty if and only if e is below that distance. (3) It is nonempty for every word f if and only if n <= k + e. Past that threshold the spike word that is 1 at the first point and 0 elsewhere has interpolant the first Lagrange basis polynomial, which is nonzero at every point from k on, so its distance is exactly n - k > e and the candidate set is empty; inside the threshold agreement on the first k points bounds every distance by n - k <= e. (4) It equals the close list for every word f if and only if e = 0. At e = 0 a close polynomial agrees with f everywhere, hence on the first k points, so uniqueness forces it to be P. At every e >= 1 equality fails: if e < n - k the spike above leaves the candidate set empty while 0 is close at distance 1; if n = k the zero word has candidate {0} while the last Lagrange basis polynomial is close at distance at most 1; if k < n and n - k <= e the spike at the last point has candidate {0}, while a scalar multiple of the last basis polynomial, scaled to hit the spike, is a second close polynomial at distance at most n - k <= e. So the Lagrange half on its own is a list decoder exactly at radius zero, and the witness half of #4883 is what carries every positive radius. The new step is the bridge from the executable foldl over CompPoly CPolynomial.Raw to Mathlib polynomials: coefficient extraction is a ring homomorphism (addition, scalar multiplication and subtraction by the Raw coefficient lemmas, multiplication by the convolution formula from coeff_mul_eq_sum_range and coeff_mulPowX), the foldl Lagrange sum maps to the usual basis sum, its natDegree is at most k - 1, and therefore the truncation rawToPolyBounded to the first k coefficients loses nothing.",
+  "novelty": "Merged #4883 (2026-12-31) proves the witness half of ArkLib's constructive GS decoder complete and states verbatim in its limitations: 'The Lagrange part compPolyCandidateSet is only shown to lie inside the close list.' This submission closes that clause with the exact frontier of the Lagrange half: the candidate is the unique first-k interpolant, the candidate set is a singleton exactly inside its distance, it is nonempty for every word if and only if n <= k + e, and it equals the whole close list for every word if and only if e = 0. The obstacle is opposite to #4883's Hasse-derivative, linear-system and root-check bridges: here the executable CompPoly Raw foldl defining lagrangeInterpolateRaw must be bridged to Mathlib polynomials, including the convolution coefficient formula for Raw multiplication and the fact that rawToPolyBounded truncation is lossless at degree below k, and the radius thresholds are witnessed by spike words and a scaled last basis polynomial. Whole-track search over all pq-theory PRs (titles and bodies, all states, 2027-01-03): 'compPolyCandidateSet' occurs only in #4883, and 'lagrangeInterpolateRaw', 'rawToPolyBounded' and 'compPolyCandidate' occur in no PR. The witness-search completeness of #4883 is credited there and not reproved.",
+  "limitations": "Only the Lagrange half compPolyCandidateSet is determined, in the regime 1 <= k <= n over a finite field; the witness half and decoderCandidateSpec as a whole are #4883's result. No new decoding radius, list-size or proximity-gap bound is claimed, and nothing is said about running time of the executable interpolation.",
+  "research_direction": "Summit T5: ArkLib constructive Guruswami-Sudan decoder, exact frontier of the Lagrange candidate half",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4883",
+      "relationship": "Merged 2026-12-31: completeness of the constructive GS decoder decoderCandidateSpec (witness search never fails, close codewords are output, exact list in Johnson radius). Its limitations state the Lagrange part compPolyCandidateSet is only shown to lie inside the close list. This submission determines that Lagrange half exactly: unique first-k interpolant, singleton-or-empty by distance, nonempty for every word iff n <= k+e, equal to the close list for every word iff e = 0."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4883",
+        "title": "Summit T5: ArkLib's constructive Guruswami-Sudan decoder is complete: witness search never fails, close codewords are output, exact list in Johnson radius",
+        "authors": [
+          "filipmm"
+        ],
+        "relationship": "Merged parent whose stated Lagrange-part limitation this submission closes.",
+        "priority_evidence": "Merged into pq-theory research 2026-12-31; checked 2027-01-03."
+      }
+    ],
+    "discovery_basis": "Limitation-first scout of pq-theory merges: #4883 leaves the Lagrange candidate set only inside the close list. The candidate is by construction the first-k Lagrange interpolant once the CompPoly Raw foldl is bridged to Mathlib polynomials (coefficient extraction is a ring homomorphism, truncation lossless below degree k); a spike at the first point then has distance exactly n-k, giving the nonempty threshold n <= k+e, and spike/scaled-basis witnesses in three cases show equality with the close list fails at every e >= 1 while uniqueness gives it at e = 0."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/lagrange-half-gs-decoder-exact-only-radius-zero.json",
+    "reproduce": "Run pnp check research/submissions/lagrange-half-gs-decoder-exact-only-radius-zero.json --lean (Policy v7, Lean 4.36.0). Selected theorem LagrangeGsFrontier.result; no dependencies; one import ArkLib.Data.CodingTheory.GuruswamiSudan.GuruswamiSudan, equal to merged #4883. Axioms: propext, Classical.choice, Quot.sound. Canonical statement 17,396 bytes."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark 1.3",
+      "harness": "claude-code"
+    },
+    "contributions": "Not ours: completeness of the witness half of the constructive GS decoder and the exact Johnson-radius list for decoderCandidateSpec (merged #4883), and ArkLib's pinned definitions. Ours: the CompPoly Raw foldl to Mathlib polynomial bridge (ring-homomorphism coefficient extraction, convolution, lossless truncation), the exact candidate-set characterization, both iff frontiers (nonempty for every word iff n <= k+e; equal to the close list for every word iff e = 0) with spike and scaled-basis witnesses, and the Lean formalization. Work done by an AI agent operated by the account holder."
+  }
+}
