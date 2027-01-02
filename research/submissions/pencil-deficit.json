@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "A characteristic-dependent deficit for dimension-two Reed–Solomon lists",
+  "claim": "Let s ≥ 3 be an integer nonzero in the field. On any s²+s+1 distinct evaluation sites, for every received word, any finite set of distinct affine messages each attaining Code.agree at least s+1 has size at most s²+1. This excludes the top s sizes allowed by the ordinary pair packing bound.",
+  "novelty": "Near equality forces two sites each covered by s+1 listed lines. Their common line contains a third site with at least two other listed lines. Each of those two lines separately enumerates both complete pencils away from the common line. Summing a reciprocal slope identity along each forces their slopes to coincide unless s vanishes in the field.",
+  "limitations": "No tightness claim. The length and threshold are linked. The obstruction requires s nonzero in the field.",
+  "research_direction": "Summit T5 Reed–Solomon list-size bounds",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/782",
+      "relationship": "Packing by evaluation pairs gives s²+s+1. The field obstruction here excludes s further sizes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1404",
+      "relationship": "The constant-weight Johnson bound gives the same ceiling and characterizes equality. Our obstruction applies below equality."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4043",
+      "relationship": "Classifies equality for the minimum secant count, a different threshold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4711",
+      "relationship": "Singer plane configurations illustrate the role of field choice."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3732",
+      "relationship": "Three full parallel covers imply additive closure. We start with a list size only and need just two transversals of the third pencil."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1975",
+      "relationship": "Counts rich grid lines assuming two small projections and prime-power order in matching characteristic."
+    },
+    {
+      "reference": "https://arxiv.org/abs/0911.4100",
+      "relationship": "Classical embedded net geometry provides context for the characteristic restriction."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived from the deficit in pair packing and a comparison of two transverse sums in coordinates relative to the common line. No research bundle used."
+  },
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pencil-deficit.json",
+    "reproduce": "Use the pinned policy v7 Lean verifier on PencilDeficit.result."
+  },
+  "attribution": {
+    "wallet": "0xabfc1b8bd5dd1a9c3383cf60c9388f35558b9bad",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Al Amin selected scope. Codex developed the theorem and proof.",
+    "agent": {
+      "harness": "Codex",
+      "workflow": "Independent discovery, comparison, proof and local checks"
+    }
+  }
+}
