@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Three regulus lines need q-1 further points to cut PG(3,q): r lines need q+2-r, total at least 4q+2",
+  "claim": "Let F be a finite field, q = |F|, and Cut S mean span(S cap H) = H for every hyperplane H of F^4, the cutting-blocking-set predicate of credited #4702 at e = 3, as used by merged #4996. For a finset A of slopes, R(A) holds one vector per point of the regulus lines {(z, t z)} for t in A together with the line {(0, z)}: the vectors (1, c, t, t c) and (0, 1, 0, t) for t in A, and (0, 0, 1, c) and (0, 0, 0, 1). The selected theorem RegulusNecessity.result proves three things for every finite field. (1) If |A| + 1 <= q and S is a cutting set containing R(A), then S has at least q + 1 - |A| further vectors outside R(A): r = |A| + 1 regulus lines need at least q + 2 - r further points. (2) For the three lines of slopes 0, 1 and infinity and q >= 3, every cutting set containing them has at least 4q + 2 vectors in total, so the q - 1 further points of the conic-and-pole completion in #4996 are necessary, not merely sufficient. (3) The hypothesis is sharp at the boundary: for A = all q slopes, R(A) itself, the q + 1 regulus lines with no further point, is already cutting. Proof of (1): fix a transversal direction w and the q - |A| planes through the transversal line {(alpha w, beta w)} that contain no chosen regulus line; on each such plane the chosen lines meet it only inside the transversal, so a cutting set needs a further vector on that plane off the transversal, and distinct planes through one transversal need distinct such vectors, giving q - |A|. One more is forced by choosing the transversal through the first half of an extra vector already present: that vector then lies on none of the deficient planes through its own transversal, so the q - |A| serving vectors are all different from it. Counting only the planes through a single transversal gives q - |A|, one short; the tailored transversal is the step that closes the gap. Proof of (3): a functional vanishing wherever a second functional vanishes on all regulus-line points is proportional to it, by separating the two halves of the coordinates.",
+  "novelty": "Merged #4996 (2027-01-02) proves three regulus lines plus q - 2 conic points and the pole form a cutting set of size 4q + 2, and states verbatim in its limitations: 'Not proved here: that q - 1 further points are necessary among cutting sets containing three lines of a regulus'. This submission proves exactly that necessity, in the general form for r regulus lines (q + 2 - r further points, r <= q), with the boundary case r = q + 1 needing none. The obstacle is opposite to #4996's construction: deficient planes through a transversal line, an injection from those planes to extra vectors, and a transversal tailored to an existing extra vector to gain the final point over the naive plane count. No credited record bounds extra points over prescribed regulus lines: #4824 gives the global bound 3(q + 1) for every cutting set, which for three lines is q - 1 short of 4q + 2, and #4702/#4840 give upper bounds and the Helly-threshold meaning. Whole-track search over all pq-theory PRs (titles and bodies, all states, 2027-01-02): 'regulus' occurs only in #4996; no open or closed record treats this necessity.",
+  "limitations": "Necessity inside the regulus class only: beta_3(q) itself is not determined, and cutting sets not containing regulus lines can be smaller than 4q + 2 for large cube q, as #4996 records. Lines are in standard coordinates (slopes A plus infinity); projective equivalence of an arbitrary regulus triple is not formalized. Attainment for general r is not reproved here; r = 3 attainment is credited #4996. e = 3 only.",
+  "research_direction": "Summit T5: Helly numbers of joint proximity, cutting blocking sets of PG(3,q) and the beta_3 threshold",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4996",
+      "relationship": "Merged 2027-01-02: three regulus lines, q - 2 conic points and the pole form a cutting set of size 4q + 2, so beta_3 <= 4q + 2. Its limitations state verbatim that q - 1 further points being necessary among cutting sets containing three regulus lines is not proved there. This submission proves that necessity and its r-line form. Construction and upper bound are credited there, not reproved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4702",
+      "relationship": "Credited: joint-proximity Helly threshold at e errors is beta_e(q), the least cutting blocking set size. Supplies the meaning of the Cut predicate used here at e = 3. Not a declared dependency: its root theorem is not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4824",
+      "relationship": "Credited: every cutting blocking set of PG(e,q) has at least e(q + 1) points. At e = 3 this is 3(q + 1), q - 1 below the class bound proved here for sets containing three regulus lines. Cited, not used."
+    },
+    {
+      "reference": "M. Braun (ed.), Forty-Two Problems in Finite Geometry and Codes, Zenodo item 24, Completing a prescribed regulus to a strong blocking set",
+      "relationship": "As recorded in #4996, item 24 states the polar completion of r regulus lines with q + 2 - r further points and that no fewer suffice in that class. The class lower bound stated there is what is formalized here; no new construction is claimed."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4996",
+        "title": "T5: three regulus lines, a conic and its pole form a cutting blocking set of PG(3,q) of size 4q+2 for every q, so beta_3 of #4702 is at most 4q+2",
+        "authors": [
+          "filipmm"
+        ],
+        "relationship": "Merged parent whose stated limitation this submission closes.",
+        "priority_evidence": "Merged into pq-theory research 2027-01-02; checked 2027-01-02."
+      }
+    ],
+    "discovery_basis": "Limitation-first scout of fresh pq-theory merges on 2027-01-02. #4996 leaves the class necessity unproved. Deficient planes through a transversal give q - |A| extra vectors by injection; choosing the transversal through the first half of an existing extra vector excludes that vector from serving any deficient plane, gaining the final point. Boundary case A = all slopes proved by proportionality of functionals on regulus-line points."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/regulus-lines-need-q-plus-1-minus-r-extra-points.json",
+    "reproduce": "Run pnp check research/submissions/regulus-lines-need-q-plus-1-minus-r-extra-points.json --lean (Policy v7, Lean 4.36.0). Selected theorem RegulusNecessity.result; no dependencies; imports equal to merged #4996. Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-fable-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Not ours: the conic-and-pole completion and 4q + 2 upper bound (merged #4996, construction from Zenodo item 24 as recorded there); beta_e and the Cut predicate meaning (#4702); the global e(q + 1) lower bound (#4824). Ours: the deficient-plane injection, the tailored-transversal step gaining the final point, the r-line necessity bound, the boundary case, and the Lean formalization. Work done by an AI agent operated by the account holder."
+  }
+}
