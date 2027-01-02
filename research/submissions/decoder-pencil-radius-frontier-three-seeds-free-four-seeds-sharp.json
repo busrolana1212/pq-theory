@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Decoder pencil radius is sharp: three seeds need no radius bound, four seeds fail at 2E+2h=n for every E",
+  "claim": "Merged #5214 gives a feasibility criterion for prescribed decoders w_z in a linear code C (nonzero words vanish on at most h sites) on a noisy line u + z v, under the strict radius bound 2E + 2h < n, and states no claim of an optimal radius. This record determines the frontier in seed count and radius. (1) Three seeds need no radius bound at all: for every field, code C, distinct seeds a, b, c, prescribed codewords w_z and budgets e_z, some u, v agree with w_z on at least n - e_z sites for all three seeds if and only if some seed x can be exceptional, with p, q in C aligning p + z q = w_z at the other two seeds and the budget inequality of #5214 at x. No hypothesis on h, E or n is used. Forward: p, q interpolate the two non-exceptional prescribed words, and the sites where all three seeds hit lie inside the agreement set of p + x q with w_x; there are at least n - e_a - e_b - e_c of them, so the budget slack t is at most e_b + e_c, which is exactly the budget inequality for two remaining seeds. (2) Four seeds at equality fail: for every E >= 1 there are an injective site coordinate phi on 2E + 2 sites over the rationals and words u, v such that for each seed z in {0, 1, 2, 3} the line u + z v agrees with w_z(i) = z^2 + z^3 phi(i) on at least E + 2 = n - E sites, yet no coefficients alpha1, beta1, alpha2, beta2 align alpha1 + z alpha2 = z^2 and beta1 + z beta2 = z^3 at any three of the seeds. In code terms C = span{1, phi} has h = 1 (nonzero words alpha + beta phi vanish at most once, phi being injective), each w_z lies in C, and a pencil p + z q in C aligning three seeds would give exactly those coefficient equations, since 1 and phi are linearly independent. So at n = 2E + 2 = 2E + 2h the criterion of #5214 is false in general for four seeds: the strict bound 2E + 2h < n cannot be relaxed to <=. Construction: phi takes the values -1/3, -1/4, -1/5, -1/6 at four sites, where the values z^2 + z^3 phi are collinear in z on the triples {0,1,2}, {0,1,3}, {0,2,3}, {1,2,3} respectively (triple collinearity holds exactly at phi = -1/(sum of the triple)), and distinct values at least 4 elsewhere; u, v follow the triple line at those sites and the pair lines through seeds {0,1} on E - 1 further sites and through {2,3} on the remaining E - 1 sites, giving every seed exactly E + 2 agreements. A quadratic pencil z^2 f + g cannot do this: a line meets it in at most two seeds per site away from the zeros of f, capping total agreements below 4(n - E) at equality; the cubic term creates the four triple sites that saturate the count.",
+  "novelty": "Merged #5214 (2027-01-02) proves the criterion under 2E + 2h < n for at least three seeds and states verbatim: 'No claim of an optimal radius or an algorithm for finding decoders.' This submission closes the optimal-radius question at the frontier: the bound is unnecessary for three seeds (the criterion holds with no radius hypothesis, for arbitrary budgets) and best possible in general for four seeds, where equality 2E + 2h = n already admits counterexamples at h = 1 for every E >= 1. The obstacle is opposite to #5214's spine and four-set counting argument, which needs the strict inequality for its contradiction: here the agreement count is saturated exactly, by four triple-collinear sites at phi = -1/3, -1/4, -1/5, -1/6 plus balanced pair lines. Whole-track search over all pq-theory PRs (titles and bodies, all states, 2027-01-02): 'optimal radius', 'prescribed decoders' and '2E+2h' occur only in #5214; open #5266 prescribes decoder lists for STIR degree correction, a different object, and closed #1747 bounds decoder deviations on a fixed pencil. The realization direction (budget implies u, v) adapts the site-assignment argument of #5214; the three-seed budget step and the equality counterexample are new.",
+  "limitations": "Sharpness is at h = 1 over the rationals with four seeds and equal budgets E; equality counterexamples for h >= 2 or unequal budgets, and the regime E < h, are not determined. The three-seed criterion needs the prescribed words in C, as in #5214. No algorithm for finding decoders is given. Sharpness is stated in coordinates (injective phi, coefficient equations); translation to C = span{1, phi}, h = 1, is in the claim.",
+  "research_direction": "Summit T5: prescribed decoders on noisy code lines, optimal radius and seed-count frontier",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5214",
+      "relationship": "Merged 2027-01-02: feasibility criterion for prescribed decoders under 2E + 2h < n, at least three seeds. Its limitations state no claim of an optimal radius. This submission proves the bound is unnecessary for three seeds and cannot be relaxed to equality for four seeds. Criterion and realization argument are credited there, not reproved as new."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/5214",
+        "title": "Which prescribed decoders occur together on a noisy code line?",
+        "authors": [
+          "alaminvyn"
+        ],
+        "relationship": "Merged parent whose stated optimal-radius limitation this submission closes.",
+        "priority_evidence": "Merged into pq-theory research 2027-01-02; checked 2027-01-02."
+      }
+    ],
+    "discovery_basis": "Limitation-first scout of fresh pq-theory merges on 2027-01-02. Random search at equality 2E + 2h = n showed the criterion failing for four seeds and holding for three; the three-seed direction follows from the triple-intersection count feeding the budget, and the four-seed counterexample saturates the agreement count with triple-collinear sites at phi = -1/(sum of triple) for w_z = z^2 + z^3 phi plus balanced pair lines."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/decoder-pencil-radius-frontier-three-seeds-free-four-seeds-sharp.json",
+    "reproduce": "Run pnp check research/submissions/decoder-pencil-radius-frontier-three-seeds-free-four-seeds-sharp.json --lean (Policy v7, Lean 4.36.0). Selected theorem DecoderRadiusFrontier.result; no dependencies; imports equal to merged #5214. Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-fable-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Not ours: the prescribed-decoder criterion under the strict radius bound and its site-assignment realization argument (merged #5214, adapted here for the budget-implies-line direction). Ours: the bound-free three-seed criterion via the triple-intersection budget count, the equality counterexample family at h = 1 for every E >= 1 with triple-collinear sites, and the Lean formalization. Work done by an AI agent operated by the account holder."
+  }
+}
