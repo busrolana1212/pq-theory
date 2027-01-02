@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Four width-two list-recovery solutions: length 5d/2 only when 4 divides d, attained at every degree 4s with 17 not dividing s",
+  "claim": "Let 0,a,b,c be distinct polynomials of degree at most d over a field of characteristic not two, and suppose at each of n distinct sites all four values lie in a two-element list {0,y_i} (the width-two list-recovery setting of merged #5185, normalised so one solution is zero). Then 2n <= 5d, and equality 2n = 5d forces 4 | d. In particular for d congruent to 2 mod 4 the bound improves to 2n <= 5d - 2. Conversely, for every s >= 1 with 17 not dividing s, equality is attained at degree d = 4s over every algebraically closed field of characteristic 17: there are 10s sites and distinct nonzero a,b,c of degree at most 4s whose values at every site lie in some {0,y}. The selected theorem QuadEquality.result states both parts, with the row condition and the degree/distinctness hypotheses let-shared in the statement.",
+  "novelty": "Merged #5185 proves 2n <= 5d in characteristic other than two and attains it only at d = 4 over ZMod 17; its limitations state verbatim: 'No claim of attainment at every degree'. This submission closes that limitation in both directions. Necessity: the charge count of #5185 is refined by the exact excess 9 per empty-type site (all three values zero), so equality forces the empty type absent, all nine agreement counts equal to d, the three pair-type counts equal, the singleton and triple counts equal to half the pair count, and hence 4 | d; the sum-identity cases a+b=c etc. give n <= 2d and cannot attain equality for d > 0. Attainment: the #5185 degree-4 example, translated so its ten sites are nonzero, is composed with X^s; over an algebraically closed field of characteristic 17 with 17 not dividing s each base site has exactly s distinct s-th roots (separability of X^s - C a), giving 10s sites at degree 4s. Novelty checked 2027-01-02 across the whole pq-theory track (all PR titles, open and closed): only #5185 (merged, characteristic not two) and the closed characteristic-two siblings #5203/#5213 treat four width-two solutions; neither states the mod-4 equality criterion or attainment beyond d = 4.",
+  "limitations": "Attainment is proved only for d = 4s with 17 not dividing s, over algebraically closed fields of characteristic 17; degrees divisible by 68 and attainment over other fields are not claimed. The necessity direction needs characteristic not two and four distinct solutions with one normalised to zero. No exact list size, decoder, or milestone is claimed.",
+  "research_direction": "Summit T5 finite Reed-Solomon list sizes and list recovery",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5185",
+      "relationship": "Merged: sharp five-halves length bound 2n <= 5d for four width-two list-recovery solutions in characteristic other than two, attained at d = 4 over ZMod 17, with limitation 'No claim of attainment at every degree'. Here: equality forces 4 | d, and equality is attained at every d = 4s with 17 not dividing s. The base degree-4 example is credited to #5185 and translated; no proof code is reused."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5213",
+      "relationship": "Closed unmerged characteristic-two sibling: four width-two solutions reach length 3d in characteristic two. Different characteristic and different bound; not used here."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Extension of merged #5185 past its stated attainment limitation. Equality type-count algebra (empty/singleton/pair/triple site types) forces 4 | d; composition of the translated base example with X^s and s-th roots of the ten nonzero sites attains equality at d = 4s, 17 not dividing s, in characteristic 17."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/quad-list-ceiling-equality-mod4.json",
+    "reproduce": "Run pnp check on this submission; the Lean artifact compiles isolated with the declared imports under Lean 4.36.0, standard axioms only, canonical statement measured 22270 bytes by direct s-expression render."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Not ours: the five-halves bound setting and degree-4 equality example of merged #5185, and pinned ArkLib Code.agree. Ours: the empty-type charge excess and type-count equality classification forcing 4 | d, the thin-case exclusion, and the X^s composition attainment at every d = 4s with 17 not dividing s over algebraically closed characteristic-17 fields. Work done by an AI agent operated by the account holder.",
+    "agent": {
+      "harness": "Muse",
+      "workflow": "Limitation scout, equality classification, isolated Lean check"
+    }
+  }
+}
