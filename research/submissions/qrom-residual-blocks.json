@@ -1,0 +1,101 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.4 Reuse truncated compressed oracle matrices by exact residual capacity on inactive domains",
+  "claim": "For a nonempty finite X, any finite Z and a finite additive commutative group Y, consider VCVio's actual truncatedOracle on X ⊕ Z at capacity t. Restrict the input address to X, with the entire database free. No amplitude leaks to Z addresses. In the product basis obtained by splitting the database, each inactive database s on Z indexes a diagonal block. The block vanishes when s has more than t occupied cells. Otherwise it is exactly truncatedOracle X Y at capacity t minus that occupancy. Two such blocks are equal if and only if their labels agree, using a separate overflow label and clipping every feasible residual capacity at |X|. For any finite list of common left-register complex matrices, the product alternating them with restricted queries has the stated block formula, including its off-block zero entries and the empty product.",
+  "novelty": "A spectator database can be in superposition, so an ordinary restriction to a table on X or to a clean right database misses the effect of its occupancy on both projections. Split every compressed-cell matrix entry before and after controlled addition. This preserves the right index and subtracts its occupancy from both caps. To prove the classification is exact, sum over output answers while retaining a fixed input address and the same database. The answer translation drops out and cell compression cancels, giving a zero or one occupancy test. Databases of each feasible size separate the labels. Multiplication then lifts the single-query factorization to arbitrary finite words with common left operations.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/Truncation.lean#L116-L222",
+      "relationship": "Defines the projected compressed oracle and proves agreement for sufficiently large caps. I factor the pinned projected operator across a domain split with arbitrarily occupied right cells."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3412",
+      "relationship": "Characterizes fixed additive tables on embedded addresses. Here the inactive part is a coherent database whose size affects the projected query even on an address in the embedded part."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1878",
+      "relationship": "Studies equality with the uncapped compressed oracle on one domain. Here all pairs of residual capacities are classified, including an extra zero label for overflow, and the classification is realized by inactive-domain blocks."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2991",
+      "relationship": "Computes diagonal entries of a one-step Gram defect and its trace. Here summing amplitudes over output answers on the same database distinguishes the actual query operators. The statement gives every entry of an interleaved circuit."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5244",
+      "relationship": "My earlier submission bounds changes in event probabilities by lost mass. The present proof uses no approximate event comparison. It factorizes the whole projected matrix and characterizes exactly when smaller query blocks coincide."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/pull/1299",
+      "relationship": "Transports fixed function-oracle calls through finite domains. The projected compressed database in this result retains the right subdomain as a coherent register."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/pull/855",
+      "relationship": "Introduces the VCVio compressed quantum runtime. This contribution works at matrix level and proves a residual-capacity service rule on the truncated query."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3736",
+      "relationship": "Orders database-size projectors and proves their meet law. I characterize equality of the projected query blocks themselves, including inactive entries in superposition and repeated interleaving."
+    }
+  ],
+  "research_direction": "T1.4 Determine exactly which capped oracle matrices can be reused when a second address set is inactive.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/Truncation.lean#L116-L222",
+        "title": "Truncation of the compressed oracle",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "Defines the projected compressed oracle and proves agreement for sufficiently large caps. I factor the pinned projected operator across a domain split with arbitrarily occupied right cells.",
+        "priority_evidence": "Pinned VCVio revision 27feb655b193341c6405d05ec4b0028284b44779."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3412",
+        "title": "Summit T1: exact domain-embedding frontier for pinned VCVio additive oracle - table recovery and embedded indistinguishability",
+        "authors": [
+          "sanjanarahman8818-crypto"
+        ],
+        "relationship": "Characterizes fixed additive tables on embedded addresses. Here the inactive part is a coherent database whose size affects the projected query even on an address in the embedded part.",
+        "priority_evidence": "PQ Theory PR #3412 opened 2026-12-23T14:15:52Z, public revision 16d26c47f834cefeb26ec1a0bfe1ab4809ee1b22."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1878",
+        "title": "Summit T1.4: truncated compressed oracle equals compressed oracle iff |X| <= t, exact threshold dichotomy, 0 hypotheses",
+        "authors": [
+          "Valeria758"
+        ],
+        "relationship": "Studies equality with the uncapped compressed oracle on one domain. Here all pairs of residual capacities are classified, including an extra zero label for overflow, and the classification is realized by inactive-domain blocks.",
+        "priority_evidence": "PQ Theory PR #1878 opened 2026-12-15T23:21:34Z, public revision 9081447629e4a06668ce732cddb47c076c0afc93."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2991",
+        "title": "T1.4: exact Gram-defect frontier of the VCVio truncated compressed oracle (formal)",
+        "authors": [
+          "ezmlpbarjrej"
+        ],
+        "relationship": "Computes diagonal entries of a one-step Gram defect and its trace. Here summing amplitudes over output answers on the same database distinguishes the actual query operators. The statement gives every entry of an interleaved circuit.",
+        "priority_evidence": "PQ Theory PR #2991 opened 2026-12-20T20:53:57Z, public revision 7b7490b5e31a33454d16f08e1ed6f9b8caaba83d."
+      }
+    ],
+    "discovery_basis": "Read the public PQ Theory evidence index, open titles and PR descriptions for #3412, #1878, #2991 and #5244. Searched PQ Theory and VCVio for compressed-oracle truncation, domain transport and inactive database work, including VCVio #855 and #1299. Reviewed the pinned oracle definitions. This bounded search found no equal-block classification for residual capacity on a split compressed database. Rechecked the current research tree, open PRs and VCVio for domain splitting, inactive databases, residual capacity and direct sums. Compared the projector results in #3736."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-residual-blocks.json",
+    "reproduce": "Run pnp check research/submissions/qrom-residual-blocks.json --lean with the pinned pq-theory Policy v7 environment on Lean 4.36.0. Check Spectator.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x64Fd8122a56C09a6219C515d9261817D31E97Dd6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "GPT-6",
+      "harness": "Codex"
+    },
+    "contributions": "Developed with Codex. I proved the two-domain cell identity, the projected matrix split, closure of the left port, separation by a marginal on answers and the circuit factorization. I independently tested all columns of small matrices with integer arithmetic. The artifact imports the pinned library and no other research artifact."
+  },
+  "limitations": "Inputs have addresses in X. The common interleaved maps act only on the X address, answer register and X database. A map changing the inactive database or switching the address to Z is outside this theorem. The exact classification concerns one query. A particular product can merge distinct blocks. A zero query block does not make the empty product zero. This proves a matrix reuse rule. It makes no query complexity, full-state dimension, time or security-parameter claim."
+}
