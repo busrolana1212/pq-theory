@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "The dimension-two list deficit needs s nonzero in the field: at s = p in characteristic p, p^2+p+1 lines each agree p+1 times on p^2+p+1 sites",
+  "claim": "Merged #5276 proves that for s >= 3 nonzero in the field, on s^2+s+1 distinct evaluation sites every received word has at most s^2+1 dimension-two Reed-Solomon words agreeing at least s+1 times, excluding the top s sizes allowed by pair packing; its limitations state: 'No tightness claim. The length and threshold are linked. The obstruction requires s nonzero in the field.' This record shows that hypothesis is necessary. For every prime p >= 3 and every field F of characteristic p containing an element t with 1, t, t^2, t^3, t^4 linearly independent over F_p (for example F_p(t), or F_{p^5} with t of degree at least 5), there are distinct sites x and a word y on Fin (p*p+p+1) and a list L of p*p+p+1 affine messages, each with Code.agree at least p+1 against y: at s = p the list reaches the pair-packing ceiling p^2+p+1, strictly above the s^2+1 bound of #5276, so the bound cannot be extended to s = 0 in the field. The sites and messages are indexed by the projective plane PG(2,p): representatives (i,j,1), (i,1,0), (1,0,0) over F_p, embedded as a graph by x = l1/l2, y = l3/l2 with l1 = i + j t + k t^2, l2 = i + (i+k) t + j t^2, l3 = i + k t. The embedding has distinct x-coordinates because the cross product of the first two coefficient rows, (t^2-t^4, t^3+t^2-t, -t), has F_p-independent components, so an x-collision forces all three 2x2 minors of the two representatives to vanish. Each dual representative phi gives one message from the adjugate of the coefficient matrix (determinant -t^4); its third coefficient is the pairing of phi with that cross product, nonzero by the same independence, and the message agrees with y exactly on the p+1 representatives in the kernel of phi, so distinct dual representatives give distinct messages. The naive affine-plane grid does not work: its x-coordinate takes only p values and no point at infinity can lie on all parallel lines; the projective embedding over the extension is the new step, opposite in direction to #5276, whose near-equality pencils force s = 0 in the field.",
+  "novelty": "Whole-track search 2027-01-03 over pq-theory PRs in all states: 'pencil deficit' and 'characteristic-dependent deficit' occur only in merged #5276; projective-plane and RatFunc hits concern other objects (regulus cutting sets, Singer planes, correlated agreement). Open #5291 (character bound for RS lists with one exceptional site), #5298 (RS[2] list recovery on repeated points via tangency sets of PG(2,q)) and #5289 (exact deciding number for list recovery with errors) are different statements and do not treat the s = p case of #5276. The deficit bound itself is #5276's and is not reproved; what is new is the necessity of its characteristic hypothesis, witnessed by a maximal list at s = p for every prime p >= 3.",
+  "limitations": "Only s = p prime >= 3 in characteristic p, over fields containing t with 1, t, t^2, t^3, t^4 linearly independent over F_p; composite s divisible by p and fields with no such t, for example F_p itself, are not treated, and no list-size bound in characteristic p is claimed.",
+  "research_direction": "Summit T5: Reed-Solomon list-size bounds, characteristic frontier of the dimension-two pencil deficit",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5276",
+      "relationship": "Merged 2027-01-02: for s >= 3 nonzero in the field, at most s^2+1 dimension-two Reed-Solomon words agree at least s+1 times on s^2+s+1 sites. Its limitations state the obstruction requires s nonzero in the field. This submission proves that hypothesis necessary: at s = p in characteristic p a list of p^2+p+1 messages each agreeing p+1 times exists over fields with an element t of degree at least 5 over F_p."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/5276",
+        "title": "A characteristic-dependent deficit for dimension-two Reed-Solomon lists",
+        "authors": [
+          "alaminvyn"
+        ],
+        "relationship": "Merged parent whose stated characteristic limitation this submission closes from the other side.",
+        "priority_evidence": "Merged into pq-theory research 2027-01-02; checked 2027-01-03."
+      }
+    ],
+    "discovery_basis": "Limitation-first scout of fresh pq-theory merges: #5276 leaves open whether s nonzero in the field is necessary. At s = p the pair-packing ceiling p^2+p+1 is attained by the projective plane PG(2,p), but its points must be embedded as a graph with distinct x-coordinates over a characteristic-p field. Coefficient rows l1 = i + j t + k t^2, l2 = i + (i+k) t + j t^2, l3 = i + k t do this: the cross product of the first two rows has F_p-independent components when 1, t, t^2, t^3, t^4 are independent over F_p, so x-collisions force all minors to vanish, and adjugate coefficients give one message per dual representative agreeing exactly on its kernel line of p+1 representatives."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/dimension-two-list-deficit-characteristic-frontier.json",
+    "reproduce": "Run pnp check research/submissions/dimension-two-list-deficit-characteristic-frontier.json --lean (Policy v7, Lean 4.36.0). Selected theorem PencilCharFrontier.result; no dependencies; imports equal to merged #5276. Axioms: propext, Classical.choice, Quot.sound. Canonical statement 13,312 bytes."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark 1.3",
+      "harness": "claude-code"
+    },
+    "contributions": "Not ours: the dimension-two list deficit bound for s nonzero in the field (merged #5276) and ArkLib's pinned Code.agree. Ours: the projective-plane graph embedding over characteristic-p fields with independent cross-product components, the adjugate message construction with exact kernel agreement sets, the necessity of the characteristic hypothesis at s = p for every prime p >= 3, and the Lean formalization. Work done by an AI agent operated by the account holder."
+  }
+}
